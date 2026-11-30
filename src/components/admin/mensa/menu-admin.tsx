@@ -14,6 +14,7 @@ import { addDays, startOfWeek, today, toDate, weekdaysOf } from "@/lib/date";
 import { Link } from "@/lib/i18n/navigation";
 import { formatPrice, DEFAULT_CATEGORY_COLOR } from "@/features/mensa/display";
 import { getAdminMenu, getMealCounts } from "@/features/admin/mensa/queries";
+import { CamppuccinoRefreshButton } from "./camppuccino-refresh-button";
 import { RefreshButton } from "./refresh-button";
 
 /** Refresh actions, the days of this and next week, and today's menu with its raw categories */
@@ -55,6 +56,7 @@ export async function MenuAdmin() {
               label={t("refreshNextWeek")}
               size="default"
             />
+            <CamppuccinoRefreshButton />
           </div>
         </PanelBody>
       </Panel>

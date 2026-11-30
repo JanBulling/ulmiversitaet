@@ -363,6 +363,18 @@
     "metaDescription": "Speiseplan der Mensa der Uni Ulm mit Preisen, Nährwerten und Bewertungen – für heute und die ganze Woche.",
     "mealMetaDescription": "Preise, Nährwerte und Bewertungen aus der Mensa der Uni Ulm."
   },
+  "Camppuccino": {
+    "title": "Camppuccino",
+    "openUntil": "Geöffnet bis {time}",
+    "closed": "Geschlossen",
+    "closedOpens": "Geschlossen · öffnet {when}",
+    "todayAt": "heute um {time}",
+    "tomorrowAt": "morgen um {time}",
+    "dayAt": "{day} um {time}",
+    "hours": "Geöffnet",
+    "hoursNote": "Das Café der StuVe wird von Studierenden betrieben, die Öffnungszeiten können sich kurzfristig ändern.",
+    "website": "Zum Camppuccino"
+  },
   "MensaMore": {
     "title": "Mehr zur Mensa",
     "archive": "Archiv",
@@ -449,6 +461,7 @@
       "refreshToday": "Heute neu laden",
       "refreshThisWeek": "Diese Woche",
       "refreshNextWeek": "Nächste Woche",
+      "refreshCamppuccino": "Camppuccino neu laden",
       "refresh": "Neu laden",
       "daysTitle": "Tage",
       "show": "Ansehen",
@@ -458,7 +471,8 @@
       "resultClosed": "geschlossen",
       "resultSoldOut": "{count} ausverkauft",
       "resultNewCategories": "neue Kategorien: {names}",
-      "resultError": "Fehler"
+      "resultError": "Fehler",
+      "resultCamppuccino": "{items} Artikel, davon {newItems} neu, geöffnet an {days, plural, one {# Tag} other {# Tagen}}"
     },
     "categories": {
       "title": "Kategorien",
@@ -484,7 +498,8 @@
         "main": "Hauptgericht",
         "side": "Beilage",
         "dessert": "Dessert",
-        "other": "Sonstiges"
+        "other": "Sonstiges",
+        "cafe": "Café (Camppuccino)"
       },
       "kindHint": "Bestimmt, welche Gerichte in die Preisstatistik eingehen und auf der Speiseplan-Seite bei den Hauptgerichten stehen.",
       "showOnHomeHint": "Gerichte dieser Kategorie erscheinen im Mensa-Bereich der Startseite.",

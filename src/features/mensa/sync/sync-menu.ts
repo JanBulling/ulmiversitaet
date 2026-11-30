@@ -42,7 +42,7 @@ const SIMILARITY_THRESHOLD = 0.75;
  * Writes the menu of one day to the database:
  * 1. unknown categories are added (auto-assigned to a group with the same name)
  * 2. each meal is matched to an existing meal or created, its current data updated
- * 3. `meal_history` is replaced with the menu of this day
+ * 3. `meal_history` is replaced with the menu of this day (Camppuccino rows are kept)
  * 4. `price_history` is recomputed for this day
  *
  * Idempotent: syncing the same menu twice leaves the database unchanged.
@@ -54,7 +54,14 @@ export async function syncMenu(
   const { date } = menu;
 
   if (menu.status === "closed") {
-    await db.delete(mealHistory).where(eq(mealHistory.date, date));
+    await db
+      .delete(mealHistory)
+      .where(
+        and(
+          eq(mealHistory.date, date),
+          notInArray(mealHistory.categoryId, cafeCategoryIds(db)),
+        ),
+      );
     await db.delete(priceHistory).where(eq(priceHistory.date, date));
     return {
       date,
@@ -125,14 +132,15 @@ export async function syncMenu(
       });
   }
 
-  // Remove meals the mensa took off the menu. Skipped while something is sold out,
-  // because the sold-out meal can't be identified and must not be removed.
+  // Remove meals the mensa took off the menu (not the Camppuccino's). Skipped while something
+  // is sold out, because the sold-out meal can't be identified and must not be removed.
   if (soldOut === 0) {
     await db
       .delete(mealHistory)
       .where(
         and(
           eq(mealHistory.date, date),
+          notInArray(mealHistory.categoryId, cafeCategoryIds(db)),
           mealIds.length > 0
             ? notInArray(mealHistory.mealId, mealIds)
             : undefined,
@@ -150,6 +158,18 @@ export async function syncMenu(
     newCategories,
     soldOut,
   };
+}
+
+/**
+ * Categories of the Camppuccino (groups of kind `cafe`). Its menu lives in the same tables,
+ * but is written by its own sync, so the mensa sync must neither remove nor match it.
+ */
+export function cafeCategoryIds(db: MensaDatabase) {
+  return db
+    .select({ id: mealCategories.id })
+    .from(mealCategories)
+    .innerJoin(categoryGroups, eq(categoryGroups.id, mealCategories.groupId))
+    .where(eq(categoryGroups.kind, "cafe"));
 }
 
 async function ensureCategories(db: MensaDatabase, names: string[]) {
@@ -183,6 +203,8 @@ async function ensureCategories(db: MensaDatabase, names: string[]) {
  *    name and every name the meal had on earlier menus.
  * 2. Fuzzy: trigram similarity ≥ 0.75, but only if the diet/meat types are identical
  *    (so "… mit Speck" and "… mit veganem Schmand" stay separate meals).
+ *
+ * Camppuccino items are never matched (a mensa "Heiße Schokolade" stays a mensa meal).
  */
 async function findMeal(
   db: MensaDatabase,
@@ -194,14 +216,17 @@ async function findMeal(
     .select({ id: meals.id })
     .from(meals)
     .where(
-      or(
-        eq(meals.nameKey, key),
-        inArray(
-          meals.id,
-          db
-            .select({ id: mealHistory.mealId })
-            .from(mealHistory)
-            .where(eq(mealHistory.nameKey, key)),
+      and(
+        notInArray(meals.categoryId, cafeCategoryIds(db)),
+        or(
+          eq(meals.nameKey, key),
+          inArray(
+            meals.id,
+            db
+              .select({ id: mealHistory.mealId })
+              .from(mealHistory)
+              .where(eq(mealHistory.nameKey, key)),
+          ),
         ),
       ),
     )
@@ -218,6 +243,7 @@ async function findMeal(
         sql`${meals.name} % ${item.name}`, // uses the trigram index
         gte(similarity, SIMILARITY_THRESHOLD),
         eq(meals.types, item.types),
+        notInArray(meals.categoryId, cafeCategoryIds(db)),
       ),
     )
     .orderBy(desc(similarity))

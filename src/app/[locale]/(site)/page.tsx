@@ -13,6 +13,7 @@ import {
   ParkingSection,
   ParkingSectionSkeleton,
 } from "@/components/parking/parking-section";
+import { CamppuccinoCard } from "@/components/mensa/camppuccino";
 import {
   MensaSection,
   MensaSectionSkeleton,
@@ -35,9 +36,15 @@ export default function HomePage() {
       <QuickLinks />
 
       <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-7">
-        <Suspense fallback={<MensaSectionSkeleton className="md:col-span-4" />}>
-          <MensaSection className="md:col-span-4" />
-        </Suspense>
+        <div className="space-y-4 md:col-span-4">
+          <Suspense fallback={<MensaSectionSkeleton />}>
+            <MensaSection />
+          </Suspense>
+          {/* Cached like the mensa section, part of the prerendered page */}
+          <Suspense>
+            <CamppuccinoCard />
+          </Suspense>
+        </div>
         <Suspense
           fallback={
             <PublicTransportSectionSkeleton className="md:col-span-3" />

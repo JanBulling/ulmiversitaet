@@ -363,6 +363,18 @@
     "metaDescription": "Menu of the Ulm University mensa with prices, nutrition facts and ratings – for today and the whole week.",
     "mealMetaDescription": "Prices, nutrition facts and ratings from the Ulm University mensa."
   },
+  "Camppuccino": {
+    "title": "Camppuccino",
+    "openUntil": "Open until {time}",
+    "closed": "Closed",
+    "closedOpens": "Closed · opens {when}",
+    "todayAt": "today at {time}",
+    "tomorrowAt": "tomorrow at {time}",
+    "dayAt": "{day} at {time}",
+    "hours": "Open",
+    "hoursNote": "The StuVe's café is run by students, so the opening hours can change at short notice.",
+    "website": "Camppuccino page"
+  },
   "MensaMore": {
     "title": "More about the mensa",
     "archive": "Archive",
@@ -449,6 +461,7 @@
       "refreshToday": "Reload today",
       "refreshThisWeek": "This week",
       "refreshNextWeek": "Next week",
+      "refreshCamppuccino": "Reload Camppuccino",
       "refresh": "Reload",
       "daysTitle": "Days",
       "show": "View",
@@ -458,7 +471,8 @@
       "resultClosed": "closed",
       "resultSoldOut": "{count} sold out",
       "resultNewCategories": "new categories: {names}",
-      "resultError": "Error"
+      "resultError": "Error",
+      "resultCamppuccino": "{items} items, {newItems} new, open on {days, plural, one {# day} other {# days}}"
     },
     "categories": {
       "title": "Categories",
@@ -484,7 +498,8 @@
         "main": "Main dish",
         "side": "Side",
         "dessert": "Dessert",
-        "other": "Other"
+        "other": "Other",
+        "cafe": "Café (Camppuccino)"
       },
       "kindHint": "Decides which meals count for the price statistics and appear under main dishes on the menu page.",
       "showOnHomeHint": "Meals of this category appear in the mensa section of the home page.",

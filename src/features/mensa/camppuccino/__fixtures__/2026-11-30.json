@@ -1,0 +1,270 @@
+{
+  "venue": {
+    "id": "BDAC4n",
+    "slug": "camppuccino",
+    "name": "Camppuccino",
+    "icon": "ti ti-cup",
+    "description": "Hohe Qualität zum günstigen Preis - von Studenten für Studenten.",
+    "timezone": "Europe/Berlin",
+    "openMode": "staffed",
+    "signupMode": "both",
+    "publicEnabled": true,
+    "feedbackEnabled": true,
+    "accentColor": "#059669",
+    "logoBase64": null,
+    "bannerBase64": null,
+    "createdAt": "2026-06-17T13:43:40.640Z",
+    "updatedAt": "2026-10-28T11:37:44.808Z"
+  },
+  "open": false,
+  "spontaneousOpen": false,
+  "todayLabel": "No regular hours today",
+  "nextOpeningLabel": "Wed, Dec 2, 12:00",
+  "activeWindowLabel": null,
+  "upcomingOpenings": [
+    {
+      "kind": "shift",
+      "title": "Additionally open",
+      "startsAt": "2026-12-02T11:00:00.000Z",
+      "endsAt": "2026-12-02T13:00:00.000Z"
+    },
+    {
+      "kind": "shift",
+      "title": "Additionally open",
+      "startsAt": "2026-12-03T09:00:00.000Z",
+      "endsAt": "2026-12-03T11:00:00.000Z"
+    }
+  ],
+  "upcomingExceptions": [],
+  "statusLabel": "Closed now",
+  "openingRules": [
+    {
+      "id": "Szr97m",
+      "venueId": "BDAC4n",
+      "weekday": 3,
+      "startTime": "10:00",
+      "endTime": "14:00",
+      "note": null,
+      "position": 0,
+      "createdAt": "2026-10-20T15:35:47.435Z",
+      "updatedAt": "2026-10-21T07:33:10.181Z"
+    },
+    {
+      "id": "wyFdnB",
+      "venueId": "BDAC4n",
+      "weekday": 4,
+      "startTime": "10:00",
+      "endTime": "16:00",
+      "note": null,
+      "position": 0,
+      "createdAt": "2026-10-21T07:32:30.231Z",
+      "updatedAt": "2026-10-21T07:34:36.396Z"
+    }
+  ],
+  "sections": [
+    {
+      "id": "n2Jecm",
+      "venueId": "BDAC4n",
+      "kind": "menu",
+      "title": "Kaffee",
+      "content": {
+        "items": [
+          {
+            "info": "",
+            "name": "Espresso",
+            "image": "data:image/webp;base64,AAAA",
+            "price": "1.00 €",
+            "description": "",
+            "availableFrom": null,
+            "availableUntil": null
+          },
+          {
+            "info": "",
+            "name": "Espresso Doppio",
+            "image": "data:image/webp;base64,AAAA",
+            "price": "1.50 €",
+            "description": "",
+            "availableFrom": null,
+            "availableUntil": null
+          },
+          {
+            "info": "",
+            "name": "Americano",
+            "image": "data:image/webp;base64,AAAA",
+            "price": "1.00 €",
+            "description": "",
+            "availableFrom": null,
+            "availableUntil": null
+          },
+          {
+            "info": "",
+            "name": "Camppuccino",
+            "image": "data:image/webp;base64,AAAA",
+            "price": "1.50 €",
+            "description": "Auch mit Hafermilch",
+            "availableFrom": null,
+            "availableUntil": null
+          },
+          {
+            "info": "",
+            "name": "Flat White",
+            "image": "data:image/webp;base64,AAAA",
+            "price": "1.50 €",
+            "description": "Auch mit Hafermilch",
+            "availableFrom": null,
+            "availableUntil": null
+          },
+          {
+            "info": "",
+            "name": "Latte Macchiato",
+            "image": "data:image/webp;base64,AAAA",
+            "price": "1.50 €",
+            "description": "Auch mit Hafermilch",
+            "availableFrom": null,
+            "availableUntil": null
+          },
+          {
+            "info": "",
+            "name": "Heiße Schokolade",
+            "image": "data:image/webp;base64,AAAA",
+            "price": "1.50 €",
+            "description": "Auch mit Hafermilch",
+            "availableFrom": null,
+            "availableUntil": null
+          },
+          {
+            "info": "",
+            "name": "Chocochino",
+            "image": "data:image/webp;base64,AAAA",
+            "price": "1.80 €",
+            "description": "Auch mit Hafermilch",
+            "availableFrom": null,
+            "availableUntil": null
+          }
+        ]
+      },
+      "enabled": true,
+      "position": 1,
+      "createdAt": "2026-06-17T13:43:40.640Z",
+      "updatedAt": "2026-10-21T19:18:57.769Z"
+    },
+    {
+      "id": "kfMGS3",
+      "venueId": "BDAC4n",
+      "kind": "menu",
+      "title": "Tee",
+      "content": {
+        "items": [
+          {
+            "info": "",
+            "name": "Darjeeling first flush",
+            "image": "data:image/webp;base64,AAAA",
+            "price": "1.00 €",
+            "description": "Klassischer Schwarztee",
+            "availableFrom": null,
+            "availableUntil": null
+          },
+          {
+            "info": "",
+            "name": "Earl Grey Noblese",
+            "image": "data:image/webp;base64,AAAA",
+            "price": "1.00 €",
+            "description": "Aromatisierter Schwarztee",
+            "availableFrom": null,
+            "availableUntil": null
+          },
+          {
+            "info": "",
+            "name": "Blutorange",
+            "image": "data:image/webp;base64,AAAA",
+            "price": "1.00 €",
+            "description": "Früchtetee",
+            "availableFrom": null,
+            "availableUntil": null
+          },
+          {
+            "info": "",
+            "name": "Winterapfel",
+            "image": "data:image/webp;base64,AAAA",
+            "price": "1.00 €",
+            "description": "Winterlicher Früchtetee",
+            "availableFrom": null,
+            "availableUntil": null
+          },
+          {
+            "info": "",
+            "name": "Sun Valley",
+            "image": "data:image/webp;base64,AAAA",
+            "price": "1.00 €",
+            "description": "Kräutertee",
+            "availableFrom": null,
+            "availableUntil": null
+          },
+          {
+            "info": "",
+            "name": "Grüner Darjeeling",
+            "image": "data:image/webp;base64,AAAA",
+            "price": "1.00€",
+            "description": "Klassischer Grüntee",
+            "availableFrom": null,
+            "availableUntil": null
+          },
+          {
+            "info": "",
+            "name": "Gebrannte Mandel",
+            "image": "data:image/webp;base64,AAAA",
+            "price": "1.00€",
+            "description": "Weihnachtsmarkt-Vibes in der Tasse!",
+            "availableFrom": null,
+            "availableUntil": null
+          },
+          {
+            "info": "",
+            "name": "Sencha schlaflos",
+            "image": null,
+            "price": "1.00€",
+            "description": "Aromatisierter Grüntee mit Guarana",
+            "availableFrom": null,
+            "availableUntil": null
+          }
+        ]
+      },
+      "enabled": true,
+      "position": 2,
+      "createdAt": "2026-09-29T11:50:05.050Z",
+      "updatedAt": "2026-11-25T10:58:27.466Z"
+    },
+    {
+      "id": "rT2tRk",
+      "venueId": "BDAC4n",
+      "kind": "menu",
+      "title": "To Go oder vor Ort genießen",
+      "content": {
+        "items": [
+          {
+            "info": "",
+            "name": "Tassenpfand",
+            "image": "data:image/webp;base64,AAAA",
+            "price": "4.00 €",
+            "description": "Pfand für die Tassen vor Ort. Wird gegen Geschirr wieder auf ein Zahlungsmittel gebucht.",
+            "availableFrom": null,
+            "availableUntil": null
+          },
+          {
+            "info": "",
+            "name": "ToGo Becher",
+            "image": "data:image/webp;base64,AAAA",
+            "price": "0.30 € - 0.50 €",
+            "description": "Der Umwelt zuliebe möchten wir die Benutzung von To-Go-Bechern auf ein Mindestmaß reduzieren.\nEspresso  / Doppio to Go Bestellungen kosten 0.50€ Aufpreis.\nFür selbst mitgebrachte Mehrwegbecher / Tassen gibt es keinen Aufschlag!",
+            "availableFrom": null,
+            "availableUntil": null
+          }
+        ]
+      },
+      "enabled": true,
+      "position": 3,
+      "createdAt": "2026-10-21T18:25:56.158Z",
+      "updatedAt": "2026-10-21T20:14:16.263Z"
+    }
+  ]
+}

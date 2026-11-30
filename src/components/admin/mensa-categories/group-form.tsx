@@ -16,7 +16,7 @@ import {
 
 const DEFAULT_COLOR = "#525252";
 // Same values as the `category_kind` enum (not imported to keep Drizzle out of the client bundle)
-const KINDS: CategoryKind[] = ["main", "side", "dessert", "other"];
+const KINDS: CategoryKind[] = ["main", "side", "dessert", "other", "cafe"];
 
 /** Edit form for a display category, with a live preview of the label */
 export function GroupForm({ group }: { group: CategoryGroup }) {

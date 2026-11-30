@@ -12,6 +12,12 @@
       "timezone": "Europe/Berlin",
       "path": "/api/cron/mensa/today",
       "requestMethod": "GET"
+    },
+    "camppuccino": {
+      "schedule": "0 8 * * 1-5",
+      "timezone": "Europe/Berlin",
+      "path": "/api/cron/camppuccino",
+      "requestMethod": "GET"
     }
   }
 }

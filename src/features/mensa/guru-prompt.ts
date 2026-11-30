@@ -34,9 +34,10 @@ const LANGUAGES: Record<Locale, string> = {
 
 const round = (value: number) => Math.round(value * 10) / 10;
 
-/** All meals of the day with their ratings, in the locale's language */
+/** All meals of the day with their ratings, in the locale's language (without the Camppuccino) */
 export function guruMeals(menu: Menu, locale: Locale): GuruMeal[] {
-  return menu.categories.flatMap((category) =>
+  const mensa = menu.categories.filter((category) => category.kind !== "cafe");
+  return mensa.flatMap((category) =>
     category.meals.map((meal) => ({
       id: meal.id,
       name: mealName(meal, locale),
