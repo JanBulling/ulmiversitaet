@@ -44,10 +44,10 @@ export const PARKING_LOTS: ParkingLot[] = [
 ];
 
 /** Lots on the home page, in this order */
-export const HOME_LOTS = ["P10", "P24", "P41", "P09"];
+export const HOME_LOTS = ["P24", "P41", "P10", "P09"];
 
 /** Subset of `HOME_LOTS` shown on small screens */
-export const HOME_LOTS_MOBILE = ["P10", "P24", "P41"];
+export const HOME_LOTS_MOBILE = ["P24", "P41", "P10"];
 
 /** Lot whose forecast is open on the parking page */
 export const FEATURED_LOT = "P24";

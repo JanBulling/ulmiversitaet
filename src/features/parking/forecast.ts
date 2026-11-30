@@ -146,6 +146,19 @@ export function fullWindow(
   return [from * slotMinutes, to * slotMinutes];
 }
 
+/** Tops of the chart to choose from, as a share of the lot */
+const CHART_SCALES = [0.25, 0.5, 1];
+
+/**
+ * Top of the chart as a share of the lot: the smallest of 25 %, 50 %, 100 % that fits the
+ * fullest slot. On quiet days (weekends: 3–5 % of the campus) the bars would otherwise be a few
+ * pixels high.
+ */
+export function chartScale(slots: number[], total: number): number {
+  const peak = Math.max(0, ...slots) / total;
+  return CHART_SCALES.find((scale) => peak <= scale) ?? 1;
+}
+
 /** `"busier"` / `"quieter"` if the reading is more than 10 % of the lot off from typical */
 export function comparedToUsual(
   model: ForecastModel,

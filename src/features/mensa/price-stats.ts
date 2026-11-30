@@ -11,8 +11,8 @@ export type PriceDay = {
 
 export type PriceKey = Exclude<keyof PriceDay, "date">;
 
-/** Number of menu days in the moving average (about four weeks) */
-export const MOVING_AVERAGE_DAYS = 20;
+/** Number of menu days in the moving average (one week) */
+export const MOVING_AVERAGE_DAYS = 10;
 
 /** Average of the values, ignoring `null`; `null` if there are none */
 export function average(values: (number | null)[]): number | null {

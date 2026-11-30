@@ -1,6 +1,5 @@
 import {
   BookOpen,
-  DoorOpen,
   LinkIcon,
   Users,
   type LucideIcon,
@@ -30,7 +29,7 @@ export const QUICK_LINKS: QuickLink[] = [
   { linkId: "campus4", image: "/icons/quick-links/campus4.png" },
   { linkId: "sogo", image: "/icons/quick-links/mail.png" },
   { linkId: "print-uni", image: "/icons/quick-links/print.png" },
-  { linkId: "free-rooms", label: { de: "Freie Räume", en: "Free rooms" }, lucideIcon: DoorOpen },
+  { linkId: "free-rooms", label: { de: "Freie Räume", en: "Free rooms" }, image: "/icons/quick-links/free-rooms.png" },
   { linkId: "campusplan", label: { de: "Karte", en: "Map" }, image: "/icons/quick-links/map.png" },
 ];
 

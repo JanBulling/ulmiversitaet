@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import model from "@/content/parking/forecast.json";
 import {
   berlinTime,
+  chartScale,
   coarsen,
   combineLots,
   comparedToUsual,
@@ -124,6 +125,14 @@ describe("parking forecast", () => {
   it("combines 15-minute slots into 30 minutes", () => {
     expect(coarsen([10, 20, 30, 41], 2, mean)).toEqual([15, 36]);
     expect(coarsen([10, 20, 30, 41], 2, Math.max)).toEqual([20, 41]);
+  });
+
+  it("zooms the chart in on quiet days", () => {
+    // Weekend: at most 5 % of 1248 spaces taken
+    expect(chartScale([30, 62, 41], 1248)).toBe(0.25);
+    expect(chartScale([300, 600], 1248)).toBe(0.5);
+    expect(chartScale([300, 1230], 1248)).toBe(1);
+    expect(chartScale([], 1248)).toBe(0.25);
   });
 
   it("formats minutes as HH:MM", () => {

@@ -12,6 +12,7 @@ import {
 } from "@/content/parking/parking-lots";
 import {
   berlinTime,
+  chartScale,
   coarsen,
   combineLots,
   comparedToUsual,
@@ -208,6 +209,14 @@ function ForecastChart({
       ? freeUntilTomorrow()
       : t("notFullUsually");
 
+  // Zoomed in on quiet days; a dashed line with its share marks the top then
+  const scale = chartScale(
+    SLOTS.map((s) => slots[s]),
+    total,
+  );
+  const usual =
+    isToday && live ? comparedToUsual(MODEL, model, total, live) : null;
+
   const free = Math.max(0, total - slots[slot]);
   const message =
     isToday && live && slot === nowSlot
@@ -279,10 +288,9 @@ function ForecastChart({
           >
             {fullMessage}
           </p>
-          {isToday && live && (
-            <p className="text-muted-foreground">
-              {t(comparedToUsual(MODEL, model, total, live))}
-            </p>
+          {/* Only when it differs from a usual day */}
+          {usual && usual !== "usual" && (
+            <p className="text-muted-foreground">{t(usual)}</p>
           )}
         </div>
         {/* Readout of the selected bar, next to the headline and above the chart, so a finger
@@ -316,7 +324,7 @@ function ForecastChart({
       <div className="px-4">
         <div
           className={cn(
-            "flex touch-pan-y items-end gap-px border-b border-border",
+            "relative flex touch-pan-y items-end gap-px border-b border-border",
             compact ? "h-24" : "h-28",
           )}
           role="group"
@@ -324,6 +332,16 @@ function ForecastChart({
           onPointerMove={scrub}
           onPointerDown={scrub}
         >
+          {scale < 1 && (
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 border-t border-dashed border-muted-foreground/40"
+              aria-hidden
+            >
+              <span className="absolute top-0.5 left-0 font-mono text-[10px] leading-none text-muted-foreground">
+                {format.number(scale, { style: "percent" })}
+              </span>
+            </div>
+          )}
           {SLOTS.map((s) => {
             const cars = slots[s];
             const level = occupancyLevel(total - cars, total);
@@ -360,7 +378,7 @@ function ForecastChart({
                         : "opacity-60",
                   )}
                   style={{
-                    height: `${Math.max(2, (cars / total) * 100)}%`,
+                    height: `${Math.min(100, Math.max(2, (cars / total / scale) * 100))}%`,
                     // Past slots: mostly gray with a hint of the occupancy color
                     backgroundColor: isPast
                       ? `color-mix(in oklab, ${OCCUPANCY_COLORS[level]} 50%, var(--muted-foreground))`
