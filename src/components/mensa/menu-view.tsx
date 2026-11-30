@@ -6,9 +6,11 @@ import { Panel, PanelEmpty, PanelHeader } from "@/components/ui/panel";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TODAY_CACHE_LIFE } from "@/lib/cache";
 import { nextWeekday, today, toDate, type IsoDate } from "@/lib/date";
+import { cn } from "@/lib/utils";
 import { MENSA_CACHE_TAG } from "@/features/mensa/cache";
 import { getMenu, type MenuCategory } from "@/features/mensa/queries";
 import { getMenuRange } from "@/features/mensa/statistics";
+import { CamppuccinoPanel } from "./camppuccino";
 import { CategoryLabel } from "./category-label";
 import { DaySelector } from "./day-selector";
 import { MealRow } from "./meal-row";
@@ -47,8 +49,9 @@ export function MenuDaysPlaceholder() {
 
 /**
  * Menu of one day: main dishes and everything else (sides, salads, desserts, unassigned
- * categories) in two panels. Cached like the home page section: invalidated by the mensa
- * tag, revalidated every 30 minutes for the change of day.
+ * categories) in two panels, and the Camppuccino in a third one on days it opens. Cached like
+ * the home page section: invalidated by the mensa tag, revalidated every 30 minutes for the
+ * change of day.
  */
 export async function MenuView({ date }: { date?: IsoDate }) {
   "use cache";
@@ -62,7 +65,10 @@ export async function MenuView({ date }: { date?: IsoDate }) {
   ]);
 
   const main = menu.categories.filter((category) => category.kind === "main");
-  const other = menu.categories.filter((category) => category.kind !== "main");
+  const cafe = menu.categories.filter((category) => category.kind === "cafe");
+  const other = menu.categories.filter(
+    (category) => category.kind !== "main" && category.kind !== "cafe",
+  );
 
   if (menu.categories.length === 0) {
     return (
@@ -87,6 +93,13 @@ export async function MenuView({ date }: { date?: IsoDate }) {
           title={t("sidesAndDesserts")}
           categories={other}
         />
+      )}
+      {cafe.length > 0 && (
+        <CamppuccinoPanel date={selected}>
+          {cafe.map((category) => (
+            <MenuCategoryBlock key={category.key} category={category} compact />
+          ))}
+        </CamppuccinoPanel>
       )}
     </div>
   );
@@ -119,12 +132,22 @@ export function MenuViewSkeleton() {
  * Like on the home page: a category with one meal shows its rating next to the label
  * (in the category color), categories with several meals show it in each row.
  */
-function MenuCategoryBlock({ category }: { category: MenuCategory }) {
+function MenuCategoryBlock({
+  category,
+  compact = false,
+}: {
+  category: MenuCategory;
+  /** Tight rows without nutrition (Camppuccino) */
+  compact?: boolean;
+}) {
   const single = category.meals.length === 1 ? category.meals[0] : null;
 
   return (
     <div className="py-2">
-      <CategoryLabel category={category} className="px-4">
+      <CategoryLabel
+        category={category}
+        className={cn("px-4", compact && "mb-1")}
+      >
         {single?.rating && (
           <RatingStars
             value={single.rating.total}
@@ -133,7 +156,12 @@ function MenuCategoryBlock({ category }: { category: MenuCategory }) {
         )}
       </CategoryLabel>
       {category.meals.map((meal) => (
-        <MealRow key={meal.id} meal={meal} showRating={!single} />
+        <MealRow
+          key={meal.id}
+          meal={meal}
+          showRating={!single}
+          compact={compact}
+        />
       ))}
     </div>
   );

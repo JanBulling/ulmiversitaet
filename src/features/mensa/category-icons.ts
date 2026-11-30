@@ -3,6 +3,7 @@ export const CATEGORY_ICON_NAMES = [
   "beef",
   "bird",
   "carrot",
+  "coffee",
   "cooking-pot",
   "drumstick",
   "fish",

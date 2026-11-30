@@ -24,6 +24,7 @@ import { createdAt, nameKey, ulmiversitaet, updatedAt } from "./common";
  * - `category_groups`: display categories maintained in the admin dashboard
  * - `meal_ratings`: ratings and comments
  * - `price_history`: daily average prices
+ * - `camppuccino_openings`: opening times of the Camppuccino (its menu is stored as meals)
  */
 
 // ─── Categories ──────────────────────────────────────────────────────────────
@@ -33,6 +34,7 @@ export const categoryKind = ulmiversitaet.enum("category_kind", [
   "side",
   "dessert",
   "other",
+  "cafe", // the Camppuccino: own panel on the menu, ignored by the mensa sync and the guru
 ]);
 
 /** Display categories, created and maintained in the admin dashboard ("Pizza") */
@@ -221,6 +223,25 @@ export const priceHistory = ulmiversitaet.table("price_history", {
   avgSideStudentCents: real("avg_side_student_cents"),
 });
 
+// ─── Camppuccino ─────────────────────────────────────────────────────────────
+
+/**
+ * Opening windows of the Camppuccino for the next days, replaced by every sync. Computed from
+ * its weekly hours, exceptions, and staffed shifts.
+ */
+export const camppuccinoOpenings = ulmiversitaet.table(
+  "camppuccino_openings",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    startsAt: timestamp("starts_at", { withTimezone: true }).notNull(),
+    endsAt: timestamp("ends_at", { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index("camppuccino_openings_ends_at_idx").on(t.endsAt),
+    check("camppuccino_openings_range_check", sql`ends_at > starts_at`),
+  ],
+);
+
 // ─── Relations (for `db.query.*`) ────────────────────────────────────────────
 
 export const categoryGroupsRelations = relations(
@@ -271,3 +292,4 @@ export type NewMeal = typeof meals.$inferInsert;
 export type MealHistoryEntry = typeof mealHistory.$inferSelect;
 export type MealRating = typeof mealRatings.$inferSelect;
 export type PriceHistoryEntry = typeof priceHistory.$inferSelect;
+export type CamppuccinoOpening = typeof camppuccinoOpenings.$inferSelect;

@@ -4,6 +4,10 @@ import { z } from "zod";
 
 import { invalidateMensa } from "@/features/mensa/cache";
 import {
+  refreshCamppuccino,
+  type CamppuccinoRefreshResult,
+} from "@/features/mensa/camppuccino/refresh";
+import {
   refreshMenus,
   type RefreshResult,
 } from "@/features/mensa/sync/refresh-menus";
@@ -26,4 +30,16 @@ export async function refreshDays(
   invalidateMensa();
 
   return { results };
+}
+
+export type CamppuccinoRefreshState = { result?: CamppuccinoRefreshResult };
+
+/** Loads the Camppuccino's menu and opening times again */
+export async function refreshCamppuccinoMenu(): Promise<CamppuccinoRefreshState> {
+  await requireAdmin();
+
+  const result = await refreshCamppuccino();
+  invalidateMensa();
+
+  return { result };
 }

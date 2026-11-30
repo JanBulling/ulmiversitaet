@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   addDays,
+  berlinDateTime,
   formatDayFirst,
   isIsoDate,
   isWeekend,
@@ -69,5 +70,17 @@ describe("date", () => {
     expect(parseDayFirst("30.02.2026")).toBeNull();
     expect(parseDayFirst("2026-11-04")).toBeNull();
     expect(parseDayFirst("")).toBeNull();
+  });
+
+  it("converts Berlin wall-clock times to instants", () => {
+    const iso = (date: string, time: string) =>
+      berlinDateTime(date, time).toISOString();
+    expect(iso("2026-12-02", "12:00")).toBe("2026-12-02T11:00:00.000Z");
+    expect(iso("2026-07-01", "12:00")).toBe("2026-07-01T10:00:00.000Z");
+    expect(iso("2026-12-02", "24:00")).toBe("2026-12-02T23:00:00.000Z");
+    // Last Sunday of March: 02:00 → 03:00; last Sunday of October: 03:00 → 02:00
+    expect(iso("2026-03-29", "01:30")).toBe("2026-03-29T00:30:00.000Z");
+    expect(iso("2026-03-29", "10:00")).toBe("2026-03-29T08:00:00.000Z");
+    expect(iso("2026-10-25", "10:00")).toBe("2026-10-25T09:00:00.000Z");
   });
 });

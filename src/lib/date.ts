@@ -85,6 +85,45 @@ export function timeOfDay(now: Date = new Date()): string {
   return timeFormatter.format(now);
 }
 
+const partsFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: TIME_ZONE,
+  hourCycle: "h23",
+  year: "numeric",
+  month: "numeric",
+  day: "numeric",
+  hour: "numeric",
+  minute: "numeric",
+});
+
+/** Berlin's offset from UTC at `instant` in milliseconds (+1 h in winter, +2 h in summer) */
+function berlinOffset(instant: number): number {
+  const parts = Object.fromEntries(
+    partsFormatter
+      .formatToParts(new Date(instant))
+      .map(({ type, value }) => [type, Number(value)]),
+  );
+  const wallClock = Date.UTC(
+    parts.year,
+    parts.month - 1,
+    parts.day,
+    parts.hour,
+    parts.minute,
+  );
+  return wallClock - (instant - (instant % 60_000));
+}
+
+/**
+ * The instant of a wall-clock time in Berlin: `("2026-12-02", "12:00")` → 11:00 UTC.
+ * `24:00` is midnight at the end of the day.
+ */
+export function berlinDateTime(date: IsoDate, time: string): Date {
+  if (time === "24:00") return berlinDateTime(addDays(date, 1), "00:00");
+  const asUtc = Date.parse(`${date}T${time}:00Z`);
+  // Around a DST change, the offset at the guess can differ from the offset at the result
+  const guess = asUtc - berlinOffset(asUtc);
+  return new Date(asUtc - berlinOffset(guess));
+}
+
 /** `2026-11-04` → `04.11.2026` (or `04/11/2026` with `separator: "/"`), day first */
 export function formatDayFirst(date: IsoDate, separator = "."): string {
   const [year, month, day] = date.split("-");

@@ -87,6 +87,29 @@ describe("mensa guru", () => {
     expect(guruMeals(menu, "de")[0].name).toBe("Gericht a");
   });
 
+  it("leaves out the Camppuccino", () => {
+    const withCafe: Menu = {
+      ...menu,
+      categories: [
+        ...menu.categories,
+        {
+          key: "group-2",
+          nameDe: "Camppuccino",
+          nameEn: "Camppuccino",
+          color: null,
+          icon: "coffee",
+          kind: "cafe",
+          showOnHome: false,
+          meals: [meal("c", { name: "Espresso" })],
+        },
+      ],
+    };
+    expect(guruMeals(withCafe, "de").map((entry) => entry.id)).toEqual([
+      "a",
+      "b",
+    ]);
+  });
+
   it("asks for an answer in the selected language", () => {
     expect(guruSystemInstruction("de")).toContain("Answer in German");
     expect(guruSystemInstruction("en")).toContain("Answer in English");
