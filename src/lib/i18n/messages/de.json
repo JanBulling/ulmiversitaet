@@ -610,6 +610,7 @@
       "barLabel": "{hour} Uhr: etwa {free} frei",
       "now": "jetzt {free} frei",
       "expected": "voraussichtlich etwa {free} frei",
+      "earlier": "vermutlich etwa {free} frei",
       "usually": "üblicherweise etwa {free} frei",
       "noData": "Für diesen Wochentag gibt es noch keine Daten.",
       "fullNow": "Voll bis etwa {to} Uhr",

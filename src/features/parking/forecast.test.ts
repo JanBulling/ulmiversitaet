@@ -50,9 +50,20 @@ describe("parking forecast", () => {
     expect(forecastDay(MODEL, LOT, 2, 100)).toEqual(busyDay);
   });
 
-  it("carries today's deviation forward and lets it fade", () => {
-    const live = { parked: 70, at: WEDNESDAY_7AM }; // 20 more than typical
-    expect(forecastDay(MODEL, LOT, 2, 100, live)).toEqual([10, 70, 70, 10]);
+  it("shifts the day by a small deviation and lets it fade, also backwards", () => {
+    const live = { parked: 58, at: WEDNESDAY_7AM }; // 8 more than typical
+    expect(forecastDay(MODEL, LOT, 2, 100, live)).toEqual([14, 58, 64, 10]);
+  });
+
+  it("scales the whole day by a large deviation (holiday)", () => {
+    const live = { parked: 5, at: WEDNESDAY_7AM }; // a tenth of typical
+    expect(forecastDay(MODEL, LOT, 2, 100, live)).toEqual([1, 5, 6, 1]);
+  });
+
+  it("mixes shifting and scaling in between", () => {
+    // 20 more than typical (20 % of the lot): half shifted (± 10 × weight), half scaled (× 1.4)
+    const live = { parked: 70, at: WEDNESDAY_7AM };
+    expect(forecastDay(MODEL, LOT, 2, 100, live)).toEqual([17, 70, 77, 12]);
   });
 
   it("ignores a reading from another weekday", () => {
@@ -62,7 +73,7 @@ describe("parking forecast", () => {
 
   it("stays between 0 and the total", () => {
     const live = { parked: 200, at: WEDNESDAY_7AM };
-    expect(forecastDay(MODEL, LOT, 2, 100, live)).toEqual([10, 100, 100, 10]);
+    expect(forecastDay(MODEL, LOT, 2, 100, live)).toEqual([40, 100, 100, 40]);
   });
 
   it("compares the reading to usual", () => {
@@ -78,9 +89,9 @@ describe("parking forecast", () => {
   });
 
   it("expects the change of free spaces in the next slots", () => {
-    // 07:00, 20 more cars than typical: 70 now, 60 + 20 × 0.5 = 70 in 6 hours
+    // 07:00, 20 more cars than typical: 70 now, 77 in 6 hours (see above), so 7 fewer free
     const live = { parked: 70, at: WEDNESDAY_7AM };
-    expect(expectedFreeChange(MODEL, LOT, 100, live, 360)).toBe(0);
+    expect(expectedFreeChange(MODEL, LOT, 100, live, 360)).toBe(-7);
     // Typical now: 50 now, 60 in 6 hours, so 10 fewer free
     expect(
       expectedFreeChange(MODEL, LOT, 100, { ...live, parked: 50 }, 360),
@@ -104,15 +115,9 @@ describe("parking forecast", () => {
     expect(both).toMatchObject({ code: "P99+P98", capacity: 150 });
     expect(both.days).toEqual([1, 2, 2, 2, 2, 2, 0]);
     expect(both.typical[2]).toEqual([10, 70, 80, 10]);
-    // The forecast of the sum is the sum of the forecasts
-    const live = { parked: 100, at: WEDNESDAY_7AM }; // 70 + 30
-    expect(forecastDay(MODEL, both, 2, 150, live)).toEqual(
-      forecastDay(MODEL, LOT, 2, 100, { ...live, parked: 70 }).map(
-        (cars, slot) =>
-          cars +
-          forecastDay(MODEL, other, 2, 50, { ...live, parked: 30 })[slot],
-      ),
-    );
+    // One correction for all: 30 more than typical (20 % of 150), half shifted, half scaled
+    const live = { parked: 100, at: WEDNESDAY_7AM };
+    expect(forecastDay(MODEL, both, 2, 150, live)).toEqual([20, 100, 105, 12]);
   });
 
   it("finds the first stretch the lot is full", () => {

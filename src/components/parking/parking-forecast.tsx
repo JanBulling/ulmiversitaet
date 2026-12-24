@@ -66,7 +66,8 @@ export const CAMPUS_TOTAL = CAMPUS_LOTS.reduce(
 
 /**
  * "Popular times" of one lot: free spaces per 30 minutes for today and the next six days, today
- * corrected by the live reading. Renders nothing for lots without forecast data.
+ * (also the hours already past) corrected by the live reading. Renders nothing for lots without
+ * forecast data.
  * `updatedAt` is the time of the reading (`ParkingSnapshot.updatedAt`); "now" is taken from
  * it, so server and browser render the same.
  */
@@ -223,7 +224,10 @@ function ForecastChart({
       ? "now"
       : isToday && slot > nowSlot
         ? "expected"
-        : "usually";
+        : // Earlier today: estimated from the live reading, not the typical week
+          isToday && live
+          ? "earlier"
+          : "usually";
 
   const daySelector = !compact && (
     <div className="flex gap-1.5 overflow-x-auto px-4 pb-1" role="group">

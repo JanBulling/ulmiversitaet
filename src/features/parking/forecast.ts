@@ -3,8 +3,7 @@ import { occupancyLevel } from "./occupancy";
 
 /**
  * Occupancy forecast per parking lot: the typical week (median per weekday and 15-minute slot,
- * Berlin time) plus a live correction that carries today's deviation from typical a few hours
- * forward. The model (`src/content/parking/forecast.json`) is built from the recorded counter
+ * Berlin time) plus a live correction from today's deviation from typical, for the whole day. The model (`src/content/parking/forecast.json`) is built from the recorded counter
  * readings by `forecast/build.py` in the parkingsim repo. See docs/parking-forecast.md.
  */
 export type ForecastModel = {
@@ -40,9 +39,24 @@ export function berlinTime(date: Date): { weekday: number; minute: number } {
 }
 
 /**
+ * Deviations from typical up to this share of the lot are noise (people a bit early or late) and
+ * fade out; from `SCALE_FROM + SCALE_RANGE` on (e.g. a public holiday) the whole day is scaled.
+ * `SCALE_FROM` is the same 10 % as "busier / quieter than usual" in `comparedToUsual`.
+ */
+const SCALE_FROM = 0.1;
+const SCALE_RANGE = 0.2;
+
+/**
  * Parked cars per slot of one weekday, between 0 and `total`. With a live reading from that
- * weekday, the slots from the reading on are shifted by today's deviation from typical, which
- * fades out over the next hours; earlier slots stay typical.
+ * weekday, the whole day (also the slots before the reading) is corrected by today's deviation
+ * from typical:
+ *
+ * - small deviations are shifted and fade out over the next and previous hours (`weight`, learned
+ *   from normal days);
+ * - large ones scale the typical day by `live / typical now`: on a holiday with a tenth of the
+ *   usual cars at noon, every slot of the day gets a tenth. In between, both are mixed.
+ *
+ * Both meet the live reading in its slot.
  */
 export function forecastDay(
   model: ForecastModel,
@@ -53,17 +67,25 @@ export function forecastDay(
 ): number[] {
   const typical = lot.typical[weekday];
   const now = live && berlinTime(live.at);
-  const start =
-    now && now.weekday === weekday
-      ? Math.floor(now.minute / model.slotMinutes)
-      : typical.length;
-  const deviation =
-    live && start < typical.length ? live.parked - typical[start] : 0;
+  if (!live || !now || now.weekday !== weekday)
+    return typical.map((cars) => limit(cars, total));
+  const start = Math.floor(now.minute / model.slotMinutes);
+  const expected = typical[start];
+  const deviation = live.parked - expected;
+  // Share of the correction that scales the day instead of fading out (0 without typical cars)
+  const scaled =
+    expected > 0
+      ? Math.min(
+          1,
+          Math.max(0, (Math.abs(deviation) / total - SCALE_FROM) / SCALE_RANGE),
+        )
+      : 0;
+  const factor = expected > 0 ? live.parked / expected : 1;
   return typical.map((cars, slot) =>
     limit(
-      slot < start
-        ? cars
-        : cars + deviation * (model.weight[slot - start] ?? 0),
+      cars +
+        (1 - scaled) * deviation * (model.weight[Math.abs(slot - start)] ?? 0) +
+        scaled * cars * (factor - 1),
       total,
     ),
   );
@@ -88,9 +110,9 @@ export function expectedFreeChange(
 }
 
 /**
- * Several lots as one: parked cars added up per weekday and slot. As `weight` is shared by all
- * lots, `forecastDay` of the sum with the summed live reading equals the sum of the forecasts
- * (up to the limits). `low` / `high` are sums of each lot's extremes, which were seen on
+ * Several lots as one: parked cars added up per weekday and slot. `forecastDay` of the sum with
+ * the summed live reading corrects all lots with one deviation, so it is close to, but not the
+ * same as, the sum of the single forecasts. `low` / `high` are sums of each lot's extremes, which were seen on
  * different days, so they overstate the range.
  */
 export function combineLots(lots: LotModel[]): LotModel {
